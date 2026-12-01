@@ -1,0 +1,16 @@
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+android/
+ios/
+*.jks
+*.keystore
+*.apk
+*.aab
+.DS_Store
+# local native modules keep their android/ sources; only the generated app project is ignored
+!/modules/*/android/
+/modules/*/android/build/
+dist-web/

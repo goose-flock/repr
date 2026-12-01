@@ -1,0 +1,7 @@
+"title","start_time","end_time","description","exercise_title","superset_id","exercise_notes","set_index","set_type","weight_kg","reps","distance_km","duration_seconds","rpe"
+"Upper Body","12 Apr 2023, 18:30","12 Apr 2023, 19:35","Good session","Incline Dumbbell Press (Dumbbell)","1","Slow negatives",0,"warmup",15,12,0,0,
+"Upper Body","12 Apr 2023, 18:30","12 Apr 2023, 19:35","Good session","Incline Dumbbell Press (Dumbbell)","1","Slow negatives",1,"normal",30,10,0,0,8
+"Upper Body","12 Apr 2023, 18:30","12 Apr 2023, 19:35","Good session","Incline Dumbbell Press (Dumbbell)","1","Slow negatives",2,"failure",30,7,0,0,10
+"Upper Body","12 Apr 2023, 18:30","12 Apr 2023, 19:35","Good session","Seated Row (Cable)","1","",0,"normal",55,12,0,0,
+"Upper Body","12 Apr 2023, 18:30","12 Apr 2023, 19:35","Good session","Plank","","",0,"normal",0,0,0,90,
+"Cardio","14 Apr 2023, 07:00","14 Apr 2023, 07:45","","Running (Outdoor)","","",0,"normal",0,0,5.2,1500,

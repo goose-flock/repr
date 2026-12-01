@@ -1,0 +1,103 @@
+[
+ {
+  "id": "w-1",
+  "data": {
+   "id": "w-1",
+   "name": "Freestyle",
+   "startedAt": 1681320600000,
+   "completedAt": 1681324500000,
+   "notes": "ok",
+   "blocks": [
+    {
+     "id": "b1",
+     "name": "Main",
+     "flowType": "lift",
+     "exercises": [
+      {
+       "id": "e1",
+       "exerciseId": "bench-press",
+       "exerciseName": "Bench Press",
+       "notes": "tempo",
+       "sets": [
+        {
+         "id": "s1",
+         "weight": 135,
+         "weightUnit": "lbs",
+         "reps": 8,
+         "completedAt": 1681321000000
+        },
+        {
+         "id": "s2",
+         "weight": 60,
+         "weightUnit": "kg",
+         "reps": 6,
+         "rpe": 9,
+         "completedAt": 1681321300000
+        },
+        {
+         "id": "s3",
+         "weight": 0,
+         "reps": 0
+        }
+       ]
+      },
+      {
+       "id": "e2",
+       "exerciseId": "plank",
+       "exerciseName": "Plank",
+       "sets": [
+        {
+         "id": "s4",
+         "durationSeconds": 60,
+         "completedAt": 1681322000000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "name": "Cooldown run",
+     "flowType": "continuous",
+     "actualDurationSeconds": 600,
+     "actualDistance": 1,
+     "distanceUnit": "km"
+    },
+    {
+     "id": "b3",
+     "name": "Circuit",
+     "flowType": "circuit",
+     "rounds": 2,
+     "stations": [
+      {
+       "id": "e3",
+       "exerciseId": "pushup",
+       "exerciseName": "Push Up",
+       "sets": [
+        {
+         "id": "s5",
+         "reps": 15,
+         "completedAt": 1681323000000
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "updated_at": "2023-04-12T19:35:00Z",
+  "deleted": false
+ },
+ {
+  "id": "w-3",
+  "data": "{\"id\": \"w-3\", \"name\": \"Gone\", \"startedAt\": 1681000000000, \"blocks\": []}",
+  "updated_at": "2023-04-13T00:00:00Z",
+  "deleted": true
+ },
+ {
+  "id": "w-2",
+  "data": "{\"id\": \"w-2\", \"name\": \"Run\", \"startedAt\": 1681500000000, \"blocks\": []}",
+  "updated_at": "2023-04-14T00:00:00Z",
+  "deleted": false
+ }
+]

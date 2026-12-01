@@ -1,0 +1,113 @@
+{
+  "expo": {
+    "name": "Repr",
+    "slug": "repr",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "scheme": "repr",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#000000",
+    "android": {
+      "package": "com.repr.app",
+      "versionCode": 1,
+      "allowBackup": false,
+      "predictiveBackGestureEnabled": false,
+      "backgroundColor": "#000000",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "repr.gooseapps.eu",
+              "path": "/auth/callback"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#000000",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain"
+        }
+      ],
+      "expo-sqlite",
+      [
+        "@goose/app-icons",
+        {
+          "sets": [
+            {
+              "id": "clay",
+              "label": "Clay",
+              "foreground": "./assets/icons/clay/foreground.png",
+              "background": "./assets/icons/clay/background.png",
+              "full": "./assets/icons/clay/full.png",
+              "monochrome": "./assets/icons/cutout/monochrome.png",
+              "default": true
+            },
+            {
+              "id": "cutout",
+              "label": "Cutout",
+              "foreground": "./assets/icons/cutout/foreground.png",
+              "background": "./assets/icons/cutout/background.png",
+              "full": "./assets/icons/cutout/full.png",
+              "monochrome": "./assets/icons/cutout/monochrome.png"
+            },
+            {
+              "id": "monogram",
+              "label": "Monogram",
+              "foreground": "./assets/icons/monogram/foreground.png",
+              "background": "./assets/icons/monogram/background.png",
+              "full": "./assets/icons/monogram/full.png",
+              "monochrome": "./assets/icons/cutout/monochrome.png"
+            }
+          ],
+          "notificationIcon": "./assets/icons/cutout/monochrome.png"
+        }
+      ],
+      "expo-notifications",
+      "expo-font",
+      [
+        "@goose/flock-link",
+        {
+          "receive": true,
+          "acceptFrom": [
+            "eu.gooseapps.flock.runr"
+          ],
+          "knownCerts": [],
+          "queries": [
+            "eu.gooseapps.flock.runr"
+          ]
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/icons/cutout/preview.png"
+    }
+  }
+}

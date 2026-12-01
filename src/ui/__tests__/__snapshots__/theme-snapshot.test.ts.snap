@@ -1,0 +1,63 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`repr theme snapshot (identical after the move to @goose/tokens, except token additions) > accent text for repr on paper and on black 1`] = `"#89741c"`;
+
+exports[`repr theme snapshot (identical after the move to @goose/tokens, except token additions) > accent text for repr on paper and on black 2`] = `"#edc831"`;
+
+exports[`repr theme snapshot (identical after the move to @goose/tokens, except token additions) > dark 1`] = `
+{
+  "accent": "#edc831",
+  "accentText": "#edc831",
+  "app": "repr",
+  "onAccent": "#000000",
+  "palette": {
+    "ground": "#000000",
+    "hair": "rgba(255,255,255,0.16)",
+    "hair2": "rgba(255,255,255,0.08)",
+    "ink": "rgba(255,255,255,0.96)",
+    "ink2": "rgba(255,255,255,0.62)",
+    "ink3": "rgba(255,255,255,0.40)",
+    "invBg": "#ffffff",
+    "invFg": "#000000",
+    "name": "dark",
+    "raise": "#0c0c0c",
+    "sheet": "#151515",
+    "warn": "#e5352b",
+  },
+  "slab": "ink",
+  "slabColors": {
+    "bg": "#ffffff",
+    "fg": "#000000",
+    "hair": "rgba(255,255,255,0.16)",
+  },
+}
+`;
+
+exports[`repr theme snapshot (identical after the move to @goose/tokens, except token additions) > light 1`] = `
+{
+  "accent": "#edc831",
+  "accentText": "#89741c",
+  "app": "repr",
+  "onAccent": "#000000",
+  "palette": {
+    "ground": "#f6f5f2",
+    "hair": "rgba(8,8,8,0.18)",
+    "hair2": "rgba(8,8,8,0.09)",
+    "ink": "rgba(8,8,8,0.94)",
+    "ink2": "rgba(8,8,8,0.62)",
+    "ink3": "rgba(8,8,8,0.46)",
+    "invBg": "#0a0a0a",
+    "invFg": "#f6f5f2",
+    "name": "light",
+    "raise": "#e7e7e3",
+    "sheet": "#e1e1dd",
+    "warn": "#c42419",
+  },
+  "slab": "ink",
+  "slabColors": {
+    "bg": "#0a0a0a",
+    "fg": "#f6f5f2",
+    "hair": "rgba(8,8,8,0.18)",
+  },
+}
+`;

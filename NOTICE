@@ -1,0 +1,46 @@
+Repr
+Copyright (C) 2026 Goose Data SRL
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, version 3 only (SPDX: AGPL-3.0-only).
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+License for more details. The full licence text is in LICENSE.
+
+Additional permission: Goose Data SRL grants an additional permission under
+section 7 of the GNU AGPL version 3 for combining this program with Google
+Play client libraries. See ADDITIONAL-PERMISSION.md. You may remove that
+permission from copies you convey.
+
+Trademarks: Repr, the goose mark, the app icon and the other marks
+listed in TRADEMARKS.md are trademarks of Goose Data SRL. The licences above
+grant no rights to them (GNU AGPL version 3, section 7(e)). See
+https://github.com/goose-flock/.github/blob/main/TRADEMARKS.md
+
+-------------------------------------------------------------------------------
+Third-party material included in this repository
+-------------------------------------------------------------------------------
+The full list, with sources and licences, is in docs/licences.md.
+
+Data
+- Exercise catalog (assets/catalog/): based on free-exercise-db
+  (https://github.com/yuhonas/free-exercise-db), released under the Unlicense.
+  Our edits and additions: Goose Data SRL dedicates them to the public
+  domain under CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+
+Fonts
+- Archivo: Copyright 2020 The Archivo Project Authors
+  (https://github.com/Omnibus-Type/Archivo). Licensed under the SIL Open Font
+  License, Version 1.1. Repr gets the font files through the vendored
+  @goose/ui-native package (vendor/goose/goose-ui-native-*.tgz); the licence
+  text is in OFL.txt inside that package (assets/fonts/OFL.txt), and each font
+  file carries its copyright and licence notice in its metadata, which ships
+  with the app.
+
+Code
+- Shared Goose Flock packages in vendor/goose/ (Apache-2.0, Goose Data SRL).
+  Source: https://github.com/goose-flock/packages
+  See docs/licences.md.

@@ -1,0 +1,5 @@
+Date;Workout Name;Duration;Exercise Name;Set Order;Weight;Weight Unit;Reps;RPE;Distance;Distance Unit;Seconds;Notes;Workout Notes
+2024-01-03 17:00:00;Legs;50m;Squat (Barbell);1;225;lbs;5;7,5;0;;0;;
+2024-01-03 17:00:00;Legs;50m;Squat (Barbell);2;225;lbs;5;8;0;;0;;
+2024-01-03 17:00:00;Legs;50m;Rowing;1;0;;0;;1,5;mi;480;;
+bad row;Legs;50m;;1;;;;;;;;;
