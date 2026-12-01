@@ -6,7 +6,7 @@ This page lists everything in this repository with its source and licence. The s
 - **Data:** each data file has its own licence, listed below.
 - **Fonts:** SIL Open Font License 1.1.
 - **Names, icons and brand art:** not licensed, except the permissions in [TRADEMARKS.md](https://github.com/goose-flock/.github/blob/main/TRADEMARKS.md).
-- **Documentation** (`README.md` and the Markdown files under `docs/`; not comments in source files): CC BY 4.0, except the names, the goose mark, wordmarks, app icons, splash art and screenshots showing them, which are not licensed (TRADEMARKS.md).
+- **Documentation** (`README.md` and the Markdown files under `docs/`; not comments in source files): CC BY 4.0, except the names, the Goose Flock logo, app icons, splash art and screenshots showing them, which are not licensed (TRADEMARKS.md).
 
 Copyright (C) 2026 Goose Data SRL, unless a row below says otherwise.
 
@@ -34,12 +34,12 @@ Copyright (C) 2026 Goose Data SRL, unless a row below says otherwise.
 
 | What | Source | Licence |
 |---|---|---|
-| App name, the goose mark, wordmarks, app icon, splash and launch art (`assets/brand/`, `assets/icons/`, `assets/images/`) | Goose Data SRL | All rights reserved, except the permissions in [TRADEMARKS.md](https://github.com/goose-flock/.github/blob/main/TRADEMARKS.md) |
+| App name, the Goose Flock logo, app icon, splash and launch art (`assets/brand/`, `assets/icons/`, `assets/images/`) | Goose Data SRL | All rights reserved, except the permissions in [TRADEMARKS.md](https://github.com/goose-flock/.github/blob/main/TRADEMARKS.md) |
 
-Forks must replace the app icon, the splash art and the goose mark, and use their own name and package id.
+Forks must replace the app icon, the splash art and the Goose Flock logo, and use their own name and package id.
 
 ## Documentation
 
 | What | Source | Licence |
 |---|---|---|
-| `README.md` and the Markdown files under `docs/` (not comments in source files) | Goose Data SRL | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except the names, the goose mark, wordmarks, app icons, splash art and screenshots showing them, which are not licensed ([TRADEMARKS.md](https://github.com/goose-flock/.github/blob/main/TRADEMARKS.md)) |
+| `README.md` and the Markdown files under `docs/` (not comments in source files) | Goose Data SRL | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except the names, the Goose Flock logo, app icons, splash art and screenshots showing them, which are not licensed ([TRADEMARKS.md](https://github.com/goose-flock/.github/blob/main/TRADEMARKS.md)) |

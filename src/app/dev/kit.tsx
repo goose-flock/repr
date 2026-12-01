@@ -209,7 +209,7 @@ function Body2({ app }: { app: AppId }) {
         <Cells options={checkInOptions} value="pain" onChange={() => {}} />
       </Section>
 
-      <Section title="Marks" note="The goose mark at 16 to 24 next to the app name; the orange dot only for the flock.">
+      <Section title="Marks" note="The Goose Flock logo at 16 to 24 next to the app name; the orange dot only for the flock.">
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 20 }}>
           <Mark size={16} />
           <Mark size={20} />
