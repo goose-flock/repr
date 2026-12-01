@@ -15,7 +15,7 @@ Copyright (C) 2026 Goose Data SRL, unless a row below says otherwise.
 | What | Source | Licence |
 |---|---|---|
 | This app's source code | Goose Data SRL | [AGPL-3.0-only](../LICENSE) with the [Google Play additional permission](../ADDITIONAL-PERMISSION.md) |
-| Shared Goose Flock packages (vendored in `vendor/goose/`) | Goose Data SRL (goose-ui-native, goose-tokens, goose-data-core, goose-flock-events, goose-flock-link, goose-app-icons). Source: https://github.com/goose-flock/packages | Apache-2.0 |
+| Shared Goose Flock packages (vendored in `vendor/goose/`) | Goose Data SRL (goose-ui-native, goose-tokens, goose-data-core, goose-flock-events, goose-flock-link, goose-app-icons). Source: https://github.com/goose-flock/packages | Apache-2.0, except the Goose Flock logo in `@goose/ui-native` (brand art, see its NOTICE) |
 | npm dependencies | see `package.json` and `package-lock.json` | each package's own licence |
 
 ## Data
