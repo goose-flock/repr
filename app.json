@@ -62,8 +62,7 @@
               "foreground": "./assets/icons/clay/foreground.png",
               "background": "./assets/icons/clay/background.png",
               "full": "./assets/icons/clay/full.png",
-              "monochrome": "./assets/icons/cutout/monochrome.png",
-              "default": true
+              "monochrome": "./assets/icons/cutout/monochrome.png"
             },
             {
               "id": "cutout",
@@ -71,7 +70,8 @@
               "foreground": "./assets/icons/cutout/foreground.png",
               "background": "./assets/icons/cutout/background.png",
               "full": "./assets/icons/cutout/full.png",
-              "monochrome": "./assets/icons/cutout/monochrome.png"
+              "monochrome": "./assets/icons/cutout/monochrome.png",
+              "default": true
             },
             {
               "id": "monogram",
