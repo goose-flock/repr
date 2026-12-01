@@ -42,7 +42,7 @@ export function FlockInbox() {
     const inbox = flockLink
     if (!inbox) return () => { live = false }
     // one drain at a time: `drainInbox` peeks, handles and acks one entry at a time. A thrown handler (a database failure) leaves
-    // the entry in the queue for the next drain; an entry peeked too often is dropped by the kit (Repr keeps no inbox log).
+    // the entry in the queue for the next drain, and the drain stops there (entries behind it wait); an entry peeked too often is dropped by the kit (Repr keeps no inbox log).
     const take = () => {
       enqueue(async () => {
         await drainInbox(inbox, async (entry) => {
@@ -52,7 +52,7 @@ export function FlockInbox() {
           return 'done'
         }, { onDrop: () => {} })
         // sessions finished while Nibbl was missing or the app was closed catch up when Repr starts or comes forward
-        await syncSessionsToNibbl({ repos, link: nibblLink, kv: repos.kv }, Date.now()).catch(() => {})
+        await syncSessionsToNibbl({ repos, link: nibblLink, kv: repos.localKv }, Date.now()).catch(() => {})
       })
     }
     take()

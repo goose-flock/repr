@@ -228,7 +228,7 @@ export function useSession(sessionId: string) {
       close();
       const result = await finishSession(repos, sessionId);
       // tell Nibbl in the background (quiet, and only when it is installed); the screen never waits for it
-      if (result.kind === 'finished') void syncSessionsToNibbl({ repos, link: nibblLink, kv: repos.kv }, Date.now()).catch(() => {});
+      if (result.kind === 'finished') void syncSessionsToNibbl({ repos, link: nibblLink, kv: repos.localKv }, Date.now()).catch(() => {});
       return result;
     } catch (e) {
       closed.current = false;

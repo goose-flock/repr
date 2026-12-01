@@ -4,7 +4,7 @@
 /**
  * Sending `repr.session.finished` to Nibbl, quietly, through `@goose/flock-link`. Nibbl only looks at the last few days, so
  * Repr only sends sessions finished in that window. Each session is sent again only when its facts changed (an edit), which
- * the fingerprint in the event id tells: the kv map `flock.nibbl.sent` holds `sessionId -> fingerprint` for the sessions in the
+ * the fingerprint in the event id tells: the local (unsynced) kv map `flock.nibbl.sent` holds `sessionId -> fingerprint` for the sessions in the
  * window and nothing older. When Nibbl is not installed nothing is sent, nothing is stored and nothing is shown.
  */
 import type { ExerciseFacts } from './sessionFinished'

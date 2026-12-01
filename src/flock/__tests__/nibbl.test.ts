@@ -27,7 +27,7 @@ function fakeLink(o: { installed?: boolean; results?: ('delivered' | 'not_instal
 async function exerciseId(w: World): Promise<string> {
   return (await w.repos.exercises.createCustom({ name: 'Bench', category: 'strength', measurementType: 'weight_and_reps' })).id
 }
-const deps = (w: World, link: NibblLink) => ({ repos: w.repos, link, kv: w.repos.kv, tzOffsetMin: 0 })
+const deps = (w: World, link: NibblLink) => ({ repos: w.repos, link, kv: w.repos.localKv, tzOffsetMin: 0 })
 
 /** A session finished `agoMs` before NOW, with one completed set. */
 async function finished(w: World, ex: string, agoMs: number, kg = 60) {
@@ -84,7 +84,7 @@ describe('syncSessionsToNibbl', () => {
     const l = fakeLink({ installed: false })
     expect(await syncSessionsToNibbl(deps(w, l.link), NOW)).toEqual({ sent: 0, waiting: 0 })
     expect(l.sent).toHaveLength(0)
-    expect(await w.repos.kv.get(KV_NIBBL_SENT, null)).toBeNull()
+    expect(await w.repos.localKv.get(KV_NIBBL_SENT, null)).toBeNull()
   })
 
   it('a rejected send stops the pass; the rest wait and the failed one is not marked sent', async () => {
@@ -95,7 +95,7 @@ describe('syncSessionsToNibbl', () => {
     const l = fakeLink({ results: ['rejected'] })
     expect(await syncSessionsToNibbl(deps(w, l.link), NOW)).toEqual({ sent: 0, waiting: 2 })
     expect(l.sent).toHaveLength(0)
-    expect(await w.repos.kv.get(KV_NIBBL_SENT, {})).toEqual({})
+    expect(await w.repos.localKv.get(KV_NIBBL_SENT, {})).toEqual({})
     // next time both go, a first
     expect(await syncSessionsToNibbl(deps(w, l.link), NOW + 1000)).toEqual({ sent: 2, waiting: 0 })
     expect(l.sent.map((e) => e.sessionId)).toEqual([a.id, b.id])
@@ -108,22 +108,31 @@ describe('syncSessionsToNibbl', () => {
     await finished(w, ex, 1 * DAY, 62)
     const l = fakeLink({ results: ['delivered', 'not_installed'] })
     expect(await syncSessionsToNibbl(deps(w, l.link), NOW)).toEqual({ sent: 1, waiting: 1 })
-    expect(Object.keys(await w.repos.kv.get(KV_NIBBL_SENT, {}))).toHaveLength(1)
+    expect(Object.keys(await w.repos.localKv.get(KV_NIBBL_SENT, {}))).toHaveLength(1)
   })
 
   it('prunes the sent map to sessions still in the window', async () => {
     const w = await world()
     const ex = await exerciseId(w)
     const s = await finished(w, ex, DAY)
-    await w.repos.kv.set(KV_NIBBL_SENT, { gone_session: 'abc', [s.id]: 'stale' })
+    await w.repos.localKv.set(KV_NIBBL_SENT, { gone_session: 'abc', [s.id]: 'stale' })
     const l = fakeLink()
     await syncSessionsToNibbl(deps(w, l.link), NOW)
-    const map = await w.repos.kv.get<Record<string, string>>(KV_NIBBL_SENT, {})
+    const map = await w.repos.localKv.get<Record<string, string>>(KV_NIBBL_SENT, {})
     expect(Object.keys(map)).toEqual([s.id])
     expect(map[s.id]).not.toBe('stale') // the stale fingerprint differs, so it was sent again
     // later, with the session out of the window, the map empties
     await syncSessionsToNibbl(deps(w, l.link), NOW + NIBBL_WINDOW_MS + 2 * DAY)
-    expect(await w.repos.kv.get(KV_NIBBL_SENT, null)).toEqual({})
+    expect(await w.repos.localKv.get(KV_NIBBL_SENT, null)).toEqual({})
+  })
+
+  it('the sent marker lives in the local kv, not in the synced setting table', async () => {
+    const w = await world()
+    const ex = await exerciseId(w)
+    await finished(w, ex, DAY)
+    await syncSessionsToNibbl(deps(w, fakeLink().link), NOW)
+    expect(Object.keys(await w.repos.localKv.get(KV_NIBBL_SENT, {}))).toHaveLength(1)
+    expect(await w.repos.kv.get(KV_NIBBL_SENT, null)).toBeNull()
   })
 
   it('two overlapping runs send a session once', async () => {
