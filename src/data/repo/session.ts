@@ -60,6 +60,8 @@ export interface Session {
   feel?: Feel
   notes?: string
   source: string
+  /** The id the session was imported under (with `source`); absent for sessions made in the app. */
+  externalId?: string
   /** JSON of the coach plan (src/coach SessionPlan) this session was started from; absent for every other session. */
   coachPlan?: string
   exercises: SessionExercise[]
@@ -221,6 +223,7 @@ export function createSessionRepo(db: Db, opts?: RepoOptions) {
       name: s.name as string, startedAt: s.started_at as number, completedAt: nn(s.completed_at as number | null),
       durationSec: nn(s.duration_sec as number | null), bodyweightKg: nn(s.bodyweight_kg as number | null),
       feel: nn(s.feel as Feel | null), notes: nn(s.notes as string | null), source: s.source as string,
+      ...(s.external_id ? { externalId: s.external_id as string } : {}),
       ...(s.coach_plan ? { coachPlan: s.coach_plan as string } : {}),
       exercises: xsOf.get(s.id as string) ?? [],
       prs: prsOf.get(s.id as string) ?? [],

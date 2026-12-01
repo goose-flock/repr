@@ -288,6 +288,19 @@ CREATE TABLE memory (
 CREATE INDEX memory_created ON memory(created_at);
 `,
   },
+  {
+    // Small markers that belong to this phone only (for example "this phone already sent that session to Nibbl").
+    // Unlike `setting`, the table is not in SYNC_TABLES, so a second phone never reads the first phone's markers.
+    version: 4,
+    name: 'local kv',
+    sql: `
+CREATE TABLE local_kv (
+  id TEXT PRIMARY KEY,                 -- namespaced key, like kv
+  value TEXT NOT NULL,                 -- JSON
+  ${SYNC}
+);
+`,
+  },
 ]
 
 export const LATEST_VERSION = MIGRATIONS[MIGRATIONS.length - 1].version

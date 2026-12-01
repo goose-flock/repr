@@ -1,6 +1,6 @@
 # Repr and runr (the flock contract, Repr's side)
 
-`@goose/flock-events` 0.1.2 holds the types and validators.
+`@goose/flock-events` 0.2.0 holds the types and validators.
 Everything here runs on the phone; nothing is sent to a server.
 
 ## Receiving a run: `runr.run.completed` v1
@@ -28,9 +28,16 @@ Two ways in:
   file queue **while Repr is closed**, no screen opens. The provider checks, in order: no self-named referrer, the permission, the
   calling uid has exactly one package and it is Runr's (`acceptFrom`), the SHA-256 of that package's single signing certificate,
   at most 64 KB and fewer than 100 queued. It decides nothing about trust. `src/features/flock/FlockInbox.tsx` (mounted under the
-  data provider) drains the queue (`takeInbox()`) when it mounts, on `onFlockEvent` and whenever the app comes to the front, so
-  a run lands the next time Repr starts or is brought forward. Each entry goes to `receiveFromSender(event, { packageName, certSha256 })`
-  and `src/flock/trust.ts` decides: runr's package, and a certificate from `KNOWN_CERTS` (the flock's Play certificates; empty
+  data provider) drains the queue with `drainInbox` from `@goose/flock-link/inbox` when it mounts, on `onFlockEvent` and whenever the app comes to the front, so
+  a run lands the next time Repr starts or is brought forward. The drain peeks one entry, takes it in, and only then acks it, so
+  a process kill mid-drain loses nothing: at most the entry in hand is handled again, and taking in a run is idempotent
+  (`importExternal` on source plus external id). A final answer (imported, duplicate, ignored, invalid, refused, held for accept)
+  is acked. A database failure is thrown, so the entry stays in the queue and the next drain retries it. An entry peeked more than
+  5 times is dropped by the kit (Repr keeps no inbox log, so the drop hook does nothing). The drain runs inside the component's
+  one-at-a-time chain, next to Accept and "Not now". Each entry goes to `receiveFromSender(event, { packageName, certSha256 })`,
+  which is the kit's `createFlockInbox` with Repr's kv keys (`src/flock/inbox.ts`; the held-event and accept logic is tested in
+  the kit),
+  and `src/flock/trust.ts` (the kit's `checkSender`, with Repr's `KNOWN_CERTS`) decides: runr's package, and a certificate from `KNOWN_CERTS` (the flock's Play certificates; empty
   until the first Play release names runr's) or one the user accepted once ("Accept runs from this Runr?", per package and certificate, so it also covers later builds made
   from source; every debug build shares the public certificate, so on a debug-signed phone one Accept trusts later Runr builds too). Events from a build Repr has not accepted are held in
   kv `flock.pending` as a list (at most 20, the newest kept; a value stored by an older build reads as a list of one): "Accept"
@@ -62,7 +69,7 @@ bike, rower or walk is never a run day. `src/flock/runPlanned.ts` builds and val
 ## Not done here
 
 - Runr as a receiver (so the quiet plan send arrives): not built yet.
-- Repr sending `repr.session.finished` (it does not send it at all yet), so `origin` on it is not set.
+- Repr sends `repr.session.finished` to Nibbl: see `docs/flock-nibbl.md`.
 - Week and plan `distanceM` is an estimate (duration over the middle of the pace range, nearest 100 m; none for intervals or a
   run without a pace range) so runr can show km and size the week's eggs.
 - The History row's orange "from runr" line and Repr's reply to runr.

@@ -5,7 +5,7 @@ import type { Db } from '../db'
 import type { RepoOptions } from './base'
 import { createCheckInRepo } from './checkin'
 import { createExerciseRepo } from './exercise'
-import { createKvRepo } from './kv'
+import { createKvRepo, createLocalKvRepo } from './kv'
 import { createMemoryRepo } from './memory'
 import { createProfileRepo } from './profile'
 import { createProgramRepo } from './program'
@@ -21,6 +21,7 @@ export function createRepos(db: Db, opts?: RepoOptions) {
     checkIns: createCheckInRepo(db, opts),
     profile: createProfileRepo(db, opts),
     kv: createKvRepo(db, opts),
+    localKv: createLocalKvRepo(db, opts),
     memory: createMemoryRepo(db, opts),
   }
 }

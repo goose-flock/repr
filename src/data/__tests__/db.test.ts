@@ -13,8 +13,8 @@ describe('migrations', () => {
     expect(await migrate(db, MIGRATIONS)).toBe(LATEST_VERSION)
   })
 
-  it('the latest version is 3 (Goosie memory)', async () => {
-    expect(LATEST_VERSION).toBe(3)
+  it('the latest version is 4 (local kv)', async () => {
+    expect(LATEST_VERSION).toBe(4)
     const db = await openMemoryDb()
     const cols = (await db.all<{ name: string }>('PRAGMA table_info(memory)')).map((c) => c.name)
     expect(cols).toEqual(expect.arrayContaining(['id', 'text', 'kind', 'source', 'apps', 'limit_area', 'starts_on', 'ends_on', 'created_at', 'updated_at', 'deleted']))
