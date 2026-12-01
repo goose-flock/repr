@@ -41,6 +41,7 @@ Fonts
   with the app.
 
 Code
-- Shared Goose Flock packages in vendor/goose/ (Apache-2.0, Goose Data SRL).
+- Shared Goose Flock packages in vendor/goose/ (Apache-2.0, except the Goose
+  Flock logo in @goose/ui-native, see its NOTICE; Goose Data SRL).
   Source: https://github.com/goose-flock/packages
   See docs/licences.md.
