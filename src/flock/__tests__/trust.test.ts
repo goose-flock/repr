@@ -11,23 +11,25 @@ import { DAY, MON, runCompleted, world } from './world'
 const CERT = 'ab'.repeat(32)
 const OTHER = 'cd'.repeat(32)
 const runr = { packageName: RUNR_PACKAGE, certSha256: CERT }
+/** The kit's `checkSender` against Repr's own table of senders (the check itself is tested in the kit). */
+const check = (s: Parameters<typeof checkSender>[0], accepted: readonly string[], known = KNOWN_CERTS) => checkSender(s, accepted, known)
 
 describe('checkSender', () => {
   it('knows runr by package and certificate', () => {
     const known = { [RUNR_PACKAGE]: [CERT] }
-    expect(checkSender(runr, [], known)).toEqual({ ok: true, how: 'known' })
-    expect(checkSender({ ...runr, certSha256: CERT.toUpperCase() }, [], known)).toEqual({ ok: true, how: 'known' })
+    expect(check(runr, [], known)).toEqual({ ok: true, how: 'known' })
+    expect(check({ ...runr, certSha256: CERT.toUpperCase() }, [], known)).toEqual({ ok: true, how: 'known' })
   })
   it('refuses every other package and a missing or malformed certificate', () => {
-    expect(checkSender({ packageName: 'com.evil.app', certSha256: CERT }, [])).toEqual({ ok: false, reason: 'unknown-sender' })
-    expect(checkSender({ packageName: null, certSha256: CERT }, [])).toEqual({ ok: false, reason: 'unknown-sender' })
-    expect(checkSender({ packageName: RUNR_PACKAGE, certSha256: null }, [])).toEqual({ ok: false, reason: 'no-certificate' })
-    expect(checkSender({ packageName: RUNR_PACKAGE, certSha256: 'abc' }, [])).toEqual({ ok: false, reason: 'no-certificate' })
+    expect(check({ packageName: 'com.evil.app', certSha256: CERT }, [])).toEqual({ ok: false, reason: 'unknown-sender' })
+    expect(check({ packageName: null, certSha256: CERT }, [])).toEqual({ ok: false, reason: 'unknown-sender' })
+    expect(check({ packageName: RUNR_PACKAGE, certSha256: null }, [])).toEqual({ ok: false, reason: 'no-certificate' })
+    expect(check({ packageName: RUNR_PACKAGE, certSha256: 'abc' }, [])).toEqual({ ok: false, reason: 'no-certificate' })
   })
   it('asks once for a build with an unknown certificate, and remembers the exact certificate', () => {
-    expect(checkSender(runr, [])).toEqual({ ok: false, reason: 'needs-accept', packageName: RUNR_PACKAGE, certSha256: CERT })
-    expect(checkSender(runr, [acceptKey(RUNR_PACKAGE, CERT)])).toEqual({ ok: true, how: 'accepted' })
-    expect(checkSender({ ...runr, certSha256: OTHER }, [acceptKey(RUNR_PACKAGE, CERT)])).toMatchObject({ ok: false, reason: 'needs-accept' })
+    expect(check(runr, [])).toEqual({ ok: false, reason: 'needs-accept', packageName: RUNR_PACKAGE, certSha256: CERT })
+    expect(check(runr, [acceptKey(RUNR_PACKAGE, CERT)])).toEqual({ ok: true, how: 'accepted' })
+    expect(check({ ...runr, certSha256: OTHER }, [acceptKey(RUNR_PACKAGE, CERT)])).toMatchObject({ ok: false, reason: 'needs-accept' })
   })
 })
 
@@ -45,10 +47,10 @@ describe('the public React Native debug certificate', () => {
   it('checkSender does not trust it even when someone lists it', () => {
     const known = { [RUNR_PACKAGE]: [PUBLIC_DEBUG_CERT_SHA256] }
     const debug = { packageName: RUNR_PACKAGE, certSha256: PUBLIC_DEBUG_CERT_SHA256 }
-    expect(checkSender(debug, [], known)).toEqual({ ok: false, reason: 'needs-accept', packageName: RUNR_PACKAGE, certSha256: PUBLIC_DEBUG_CERT_SHA256 })
-    expect(checkSender({ ...debug, certSha256: PUBLIC_DEBUG_CERT_SHA256.toUpperCase() }, [], known)).toMatchObject({ ok: false, reason: 'needs-accept' })
+    expect(check(debug, [], known)).toEqual({ ok: false, reason: 'needs-accept', packageName: RUNR_PACKAGE, certSha256: PUBLIC_DEBUG_CERT_SHA256 })
+    expect(check({ ...debug, certSha256: PUBLIC_DEBUG_CERT_SHA256.toUpperCase() }, [], known)).toMatchObject({ ok: false, reason: 'needs-accept' })
     // the person may still accept that one build, once
-    expect(checkSender(debug, [acceptKey(RUNR_PACKAGE, PUBLIC_DEBUG_CERT_SHA256)], known)).toEqual({ ok: true, how: 'accepted' })
+    expect(check(debug, [acceptKey(RUNR_PACKAGE, PUBLIC_DEBUG_CERT_SHA256)], known)).toEqual({ ok: true, how: 'accepted' })
   })
 })
 

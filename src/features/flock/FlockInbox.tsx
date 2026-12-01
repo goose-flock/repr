@@ -10,7 +10,10 @@ import { acceptHeld, declineHeld, heldEvents, receiveFromSender, shownSender, ty
 import { notifyRunImported } from '@/flock/changed'
 import { runrLink } from '@/flock/link'
 import { syncRunPlan } from '@/flock/sync'
+import { syncSessionsToNibbl } from '@/flock/nibbl'
+import { nibblLink } from '@/flock/nibblLink'
 import { flockLink } from '@goose/flock-link'
+import { drainInbox } from '@goose/flock-link/inbox'
 
 /**
  * Mounted once under the data provider. It takes in what other flock apps stored in Repr's `@goose/flock-link` queue while Repr
@@ -38,16 +41,18 @@ export function FlockInbox() {
     void syncRunPlan({ coach, link: runrLink, kv: repos.kv }, coachNow(repos)).catch(() => {})
     const inbox = flockLink
     if (!inbox) return () => { live = false }
-    // one drain at a time: takeInbox empties the queue, so two overlapping drains would only split the work
+    // one drain at a time: `drainInbox` peeks, handles and acks one entry at a time. A thrown handler (a database failure) leaves
+    // the entry in the queue for the next drain; an entry peeked too often is dropped by the kit (Repr keeps no inbox log).
     const take = () => {
       enqueue(async () => {
-        for (const entry of inbox.takeInbox()) {
-          try {
-            const r = await receiveFromSender(entry.event, { packageName: entry.sender, certSha256: entry.cert }, deps, Date.now())
-            if (r.kind === 'imported') notifyRunImported()
-            if (live && r.kind === 'needs-accept') setShown(shownSender(r.held))
-          } catch { /* one bad entry must not lose the rest of what was drained */ }
-        }
+        await drainInbox(inbox, async (entry) => {
+          const r = await receiveFromSender(entry.event, { packageName: entry.sender, certSha256: entry.cert }, deps, Date.now())
+          if (r.kind === 'imported') notifyRunImported()
+          if (live && r.kind === 'needs-accept') setShown(shownSender(r.held))
+          return 'done'
+        }, { onDrop: () => {} })
+        // sessions finished while Nibbl was missing or the app was closed catch up when Repr starts or comes forward
+        await syncSessionsToNibbl({ repos, link: nibblLink, kv: repos.kv }, Date.now()).catch(() => {})
       })
     }
     take()

@@ -95,6 +95,9 @@
             "eu.gooseapps.flock.runr"
           ],
           "knownCerts": [],
+          "sendTo": [
+            "eu.gooseapps.flock.nibbl"
+          ],
           "queries": [
             "eu.gooseapps.flock.runr"
           ]

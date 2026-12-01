@@ -14,6 +14,8 @@ import type { Feel, Session, SessionSet } from '@/data/repo/session';
 import type { Workout } from '@/data/repo/workout';
 import { heavy, setHapticsEnabled, tick } from '@/ui';
 import { finishSession } from './actions';
+import { syncSessionsToNibbl } from '@/flock/nibbl';
+import { nibblLink } from '@/flock/nibblLink';
 import {
   buildPlan, initialUi, isDoubleTap, step,
   type Command, type Effect, type Plan, type UiState,
@@ -224,7 +226,10 @@ export function useSession(sessionId: string) {
     finishing.current = true;
     try {
       close();
-      return await finishSession(repos, sessionId);
+      const result = await finishSession(repos, sessionId);
+      // tell Nibbl in the background (quiet, and only when it is installed); the screen never waits for it
+      if (result.kind === 'finished') void syncSessionsToNibbl({ repos, link: nibblLink, kv: repos.kv }, Date.now()).catch(() => {});
+      return result;
     } catch (e) {
       closed.current = false;
       throw e;
