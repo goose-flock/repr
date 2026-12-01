@@ -2,7 +2,7 @@
 // Additional permission: see ADDITIONAL-PERMISSION.md
 
 /**
- * The "Tell Goosie…" bar pinned above the tabs on Today and Plans: goose mark, the words, the
+ * The "Tell Goosie…" bar pinned above the tabs on Today and Plans: Goose Flock logo, the words, the
  * orange dot, a mic glyph. Tapping anywhere opens the chat with the keyboard up. The mic only hints at the keyboard's own
  * dictation; it records nothing.
  */
