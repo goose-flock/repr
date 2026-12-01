@@ -10,7 +10,10 @@ export const ICON_SETS = [
 
 export type IconSetId = (typeof ICON_SETS)[number]['id']
 
+/** The set app.json marks `default: true` (a test checks): Cutout. */
+export const DEFAULT_ICON_SET: IconSetId = 'cutout'
+
 /** The label of an icon set id, for the row in You. Unknown ids read as the default set. */
 export function iconLabel(id: string): string {
-  return (ICON_SETS.find((s) => s.id === id) ?? ICON_SETS[0]).label
+  return (ICON_SETS.find((s) => s.id === id) ?? ICON_SETS.find((s) => s.id === DEFAULT_ICON_SET)!).label
 }
