@@ -5,9 +5,9 @@
   "byRule": {
    "drop-copied-text": 918,
    "own-text": 873,
-   "muscle-fix": 235
+   "muscle-fix": 238
   },
-  "changes": 2026
+  "changes": 2029
  },
  "note": "The copied instruction text is removed from every entry. Entries without our own text (listed in noText) show no steps or cues. Every entry changed here also gets version+1 and a fixed updatedAt.",
  "noText": [
@@ -191,7 +191,9 @@
   "wind-sprints": "Sprinting is a leg exercise; lats and abs are not primary.",
   "windmills": "Obliques are the main rotating muscle.",
   "wrist-roller": "Side delts are secondary at most.",
-  "skating": "Forearms are not a primary mover in skating."
+  "skating": "Forearms are not a primary mover in skating.",
+  "squats-with-bands": "Banded squat works quads and glutes, not triceps",
+  "hanging-leg-raise": "Hanging leg raise works the core and hip flexors, not lats"
  },
  "changes": [
   {
@@ -5460,6 +5462,20 @@
    "from": null,
    "to": "4 steps, 3 cues",
    "rule": "own-text"
+  },
+  {
+   "id": "hanging-leg-raise",
+   "field": "muscleTargets",
+   "from": [
+    "lats",
+    "abs",
+    "hip-flexors"
+   ],
+   "to": [
+    "abs",
+    "hip-flexors"
+   ],
+   "rule": "muscle-fix"
   },
   {
    "id": "hanging-pike",
@@ -12638,6 +12654,30 @@
    "from": null,
    "to": "4 steps, 3 cues",
    "rule": "own-text"
+  },
+  {
+   "id": "squats-with-bands",
+   "field": "muscleTargets",
+   "from": [
+    "triceps",
+    "quads"
+   ],
+   "to": [
+    "quads",
+    "glutes"
+   ],
+   "rule": "muscle-fix"
+  },
+  {
+   "id": "squats-with-bands",
+   "field": "secondaryMuscleTargets",
+   "from": [
+    "glutes"
+   ],
+   "to": [
+    "hamstrings"
+   ],
+   "rule": "muscle-fix"
   },
   {
    "id": "stairmaster",

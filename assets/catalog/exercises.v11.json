@@ -1,6 +1,6 @@
 {
  "version": 11,
- "checksum": "ac0f2311ea935df269626c7d4b7d574bbf063969e57c22a6e420eedbdb7a7295",
+ "checksum": "5a03656716224e53f53f15102a7d8f091fc53505d64add81b056471a3e219add",
  "updatedAt": 1796428800000,
  "exercises": [
   {
@@ -12934,7 +12934,6 @@
    "name": "Hanging Leg Raise",
    "category": "strength",
    "muscleTargets": [
-    "lats",
     "abs",
     "hip-flexors"
    ],
@@ -12943,7 +12942,8 @@
     "Hanging Straight Leg Raise"
    ],
    "tags": [
-    "abs"
+    "abs",
+    "hip flexors"
    ],
    "measurementType": "bodyweight_reps",
    "equipmentType": "none",
@@ -27228,9 +27228,9 @@
    "version": 7,
    "updatedAt": 1796428800000,
    "steps": [
-    "Lie on your side with your bottom leg bent and your top leg extended on a low support or the floor.",
-    "Keep your hips stacked and your body in one line.",
-    "Gently lower your top leg downwards until you feel a stretch along your inner thigh.",
+    "Lie on your side with your bottom leg straight along the floor.",
+    "Bend your top knee and rest it on a cushion or low support in front of your hips, keeping your hips stacked.",
+    "Let your top knee sink slowly towards the floor until you feel a stretch along the inner thigh of that leg.",
     "Hold for 20 to 30 seconds with steady breathing, then switch sides."
    ],
    "cues": [
@@ -29961,15 +29961,16 @@
    "name": "Squats - With Bands",
    "category": "strength",
    "muscleTargets": [
-    "triceps",
-    "quads"
+    "quads",
+    "glutes"
    ],
    "secondaryMuscleTargets": [
-    "glutes"
+    "hamstrings"
    ],
    "aliases": [],
    "tags": [
-    "quads"
+    "quads",
+    "glutes"
    ],
    "measurementType": "weight_and_reps",
    "equipmentType": "none",

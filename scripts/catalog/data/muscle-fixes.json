@@ -1378,6 +1378,26 @@
     "calves"
    ],
    "why": "Forearms are not a primary mover in skating."
+  },
+  {
+   "id": "squats-with-bands",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "why": "Banded squat works quads and glutes, not triceps"
+  },
+  {
+   "id": "hanging-leg-raise",
+   "primary": [
+    "abs",
+    "hip-flexors"
+   ],
+   "secondary": [],
+   "why": "Hanging leg raise works the core and hip flexors, not lats"
   }
  ]
 }

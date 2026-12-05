@@ -193,6 +193,11 @@ export function createExerciseRepo(db: Db, opts?: RepoOptions) {
       })
     },
 
+    /** Clears `instructions` on every built-in row, soft-deleted ones too. Custom exercises are never touched. */
+    async clearBuiltInInstructions(): Promise<void> {
+      await db.run(`UPDATE exercise SET instructions=NULL, updated_at=? WHERE source='built-in' AND instructions IS NOT NULL`, [ctx.now()])
+    },
+
     async remove(id: string): Promise<boolean> {
       return (await softDelete(ctx, 'exercise', 'id=?', [id])) > 0
     },

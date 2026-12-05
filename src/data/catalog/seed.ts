@@ -69,6 +69,8 @@ export async function seedExercises(exercises: ExerciseRepo, catalog: Catalog, o
     if (into && keep.has(into)) await exercises.remapReferences(c.id, into)
     await exercises.remove(c.id)
   }
+  // Rows retired in an earlier version are soft-deleted and skipped above, so clear every built-in row; ladder notes are rewritten below.
+  await exercises.clearBuiltInInstructions()
   const ladders = await seedLadders(exercises)
   return { seeded: true, version, exercises: count, ladders }
 }

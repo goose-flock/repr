@@ -13,15 +13,14 @@ for steps, cues and video.
 - `scripts/catalog/data/`: our step and cue texts and the vetted muscle corrections that v11 was built from.
 
 v11 is produced by `node scripts/catalog/clean.ts --from <exercises.v10.json>` from the data files above (no hand edits).
-The v9 and v10 files are no longer in the tree because they carried the old copied instruction text; v10 is in git history
-(`git show 459a118:assets/catalog/exercises.v10.json`). The script needs Node 22.18 or newer, which strips TypeScript types.
+The v9 and v10 files are no longer in the tree because they carried the old instruction text. The script needs Node 22.18 or newer, which strips TypeScript types.
 
 ## v11: steps and cues
 
 Each active entry has `steps` (3 to 5, our own words) and `cues` (3 short form cues), except 47 entries we could not write
 yet; those show nothing. The old `instructions` field is gone from every entry. In the database `steps` and `cues` are in
 the exercise's `metadata`; the `instructions` column stays for ladder-step notes and custom text, and the seed clears it on
-built-in catalog entries. 132 entries also got corrected primary and secondary muscles.
+built-in catalog entries, soft-deleted ones included (custom exercises are never touched). 134 entries also got corrected primary and secondary muscles.
 
 The rules below describe how v10 was built from the upstream v9 snapshot.
 

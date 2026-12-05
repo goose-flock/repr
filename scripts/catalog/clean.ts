@@ -1,7 +1,6 @@
 // Catalog v10 -> v11: our own exercise texts, vetted muscle fixes, and no copied instruction text.
 // Run: node scripts/catalog/clean.ts --from <exercises.v10.json>   (Node 22.18+ strips the types; no extra dependency)
-// v10 is no longer in the tree (it carried the old instruction text); get it with
-//   git show 459a118:assets/catalog/exercises.v10.json > /tmp/v10.json
+// v11 was produced from the previous version (v10), which is no longer in the tree (it carried the old instruction text).
 // Same input always gives byte-identical output. Never hand-edit the v11 file: change the data files and rerun.
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';

@@ -41,10 +41,21 @@ describe('v11 catalog: our own texts, no copied instructions', () => {
     const fixes = JSON.parse(readFileSync('scripts/catalog/data/muscle-fixes.json', 'utf8')).fixes
     // rebuild a v10-shaped input from v11 (with a stand-in text), the output must equal v11 again
     const v10ish = { version: 10, exercises: v11.exercises.map((e) => ({ ...e, steps: undefined, cues: undefined, instructions: 'x' })) }
-    const out = rewrite(JSON.parse(JSON.stringify(v10ish)), texts, []).payload
+    // the stand-in already carries the v11 muscles, so apply the real fixes and compare whole entries (steps, cues, muscles)
+    const out = rewrite(JSON.parse(JSON.stringify(v10ish)), texts, fixes).payload
     expect(out.version).toBe(11)
-    expect(out.exercises.map((e: any) => e.steps)).toEqual(v11.exercises.map((e) => e.steps))
-    expect(fixes).toHaveLength(132)
+    for (const o of out.exercises) {
+      const want = ex(o.id)
+      expect(o.steps, o.id).toEqual(want.steps)
+      expect(o.cues, o.id).toEqual(want.cues)
+      expect(o.muscleTargets, o.id).toEqual(want.muscleTargets)
+      expect(o.secondaryMuscleTargets, o.id).toEqual(want.secondaryMuscleTargets)
+      expect(o.instructions, o.id).toBeUndefined()
+    }
+    expect(out.exercises.map((e: any) => e.id)).toEqual([...v11.exercises.map((e) => e.id)].sort())
+    expect(fixes).toHaveLength(134)
+    expect(ex('squats-with-bands').muscleTargets).not.toContain('triceps')
+    expect(ex('hanging-leg-raise').muscleTargets).not.toContain('lats')
     for (const f of fixes) expect(ex(f.id).muscleTargets, f.id).toEqual(f.primary)
   })
   it('keeps every id and the entry shape clean', () => {
@@ -159,6 +170,22 @@ describe('upgrade from v10', () => {
     const unsure = active.find((e) => !e.steps)!
     expect((await repos.exercises.get(unsure.id))?.metadata.steps).toBeUndefined()
     expect(await seedBundledCatalog(repos.exercises)).toBeNull()
+  })
+  it('clears old text in soft-deleted built-in rows and keeps custom exercises', async () => {
+    const db = await openMemoryDb()
+    const repos = createRepos(db)
+    await seedExercises(repos.exercises, new Catalog(oldCatalog()))
+    await withOldText(repos)
+    // a deprecated built-in that an earlier update soft-deleted; the seed skips it, so it keeps its old text
+    await repos.exercises.save({ id: 'old-retired-move', name: 'Old retired move', source: 'built-in', instructions: 'OLD COPIED TEXT' })
+    await repos.exercises.remove('old-retired-move')
+    const custom = await repos.exercises.createCustom({ name: 'My own move', instructions: 'my notes' })
+    const text = async (id: string) => (await db.get<{ instructions: string | null; deleted: number }>('SELECT instructions, deleted FROM exercise WHERE id=?', [id]))!
+    expect(await text('old-retired-move')).toEqual({ instructions: 'OLD COPIED TEXT', deleted: 1 })
+    await seedBundledCatalog(repos.exercises)
+    expect(await text('old-retired-move')).toEqual({ instructions: null, deleted: 1 })
+    expect((await text(custom.id)).instructions).toBe('my notes')
+    expect((await db.all('SELECT id FROM exercise WHERE source=\'built-in\' AND instructions=\'OLD COPIED TEXT\'')).length).toBe(0)
   })
   it('applies the muscle fixes on an existing install', async () => {
     const repos = createRepos(await openMemoryDb())
