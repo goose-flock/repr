@@ -1,0 +1,1383 @@
+{
+ "fixes": [
+  {
+   "id": "glute-kickback",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "why": "Quadruped kickback works glutes and hamstrings, not chest, triceps or calves"
+  },
+  {
+   "id": "dumbbell-lunges",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "calves"
+   ],
+   "why": "Lunge, not a chest or tibialis exercise"
+  },
+  {
+   "id": "dumbbell-rear-lunge",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "why": "Reverse lunge; chest and tibialis are wrong"
+  },
+  {
+   "id": "crossover-reverse-lunge",
+   "primary": [
+    "glutes",
+    "quads"
+   ],
+   "secondary": [
+    "hamstrings",
+    "adductors"
+   ],
+   "why": "Lunge variation; chest and lower back are not primary"
+  },
+  {
+   "id": "goblet-squat",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors"
+   ],
+   "why": "Squat; core and delts only hold the load (proposal used invalid name core)"
+  },
+  {
+   "id": "cross-body-crunch",
+   "primary": [
+    "abs",
+    "obliques"
+   ],
+   "secondary": [],
+   "why": "Biceps and forearms are listed as primary by mistake"
+  },
+  {
+   "id": "crunch-hands-overhead",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [],
+   "why": "Biceps are not worked"
+  },
+  {
+   "id": "crunch-legs-on-exercise-ball",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [],
+   "why": "Lower back is not a primary mover in a crunch"
+  },
+  {
+   "id": "crunches",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [],
+   "why": "Lower back is not a primary mover in a crunch"
+  },
+  {
+   "id": "decline-crunch",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [],
+   "why": "Lower back is not a primary mover"
+  },
+  {
+   "id": "exercise-ball-crunch",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [],
+   "why": "Biceps and lower back are not primary"
+  },
+  {
+   "id": "dumbbell-preacher-curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "why": "Upper chest is not worked"
+  },
+  {
+   "id": "dumbbell-prone-incline-curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "why": "Upper chest is not worked"
+  },
+  {
+   "id": "incline-dumbbell-curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "why": "Upper chest is not worked"
+  },
+  {
+   "id": "incline-hammer-curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "why": "Upper chest is not worked"
+  },
+  {
+   "id": "incline-inner-biceps-curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "why": "Upper chest is not worked"
+  },
+  {
+   "id": "flexor-incline-dumbbell-curls",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "why": "Glutes and hamstrings are not worked"
+  },
+  {
+   "id": "lying-high-bench-barbell-curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "why": "Upper chest is not worked"
+  },
+  {
+   "id": "lying-leg-curls",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "why": "Biceps listed by mistake (biceps femoris belongs to hamstrings)"
+  },
+  {
+   "id": "leg-lift",
+   "primary": [
+    "abs",
+    "hip-flexors"
+   ],
+   "secondary": [],
+   "why": "Biceps, glutes and hamstrings look wrong for a leg lift"
+  },
+  {
+   "id": "lower-back-curl",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "hip-flexors"
+   ],
+   "why": "Biceps are not worked"
+  },
+  {
+   "id": "dumbbell-step-ups",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "why": "Triceps listed by mistake"
+  },
+  {
+   "id": "dumbbell-one-arm-shoulder-press",
+   "primary": [
+    "front-delts"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "why": "Glutes, quads and forearms are not primary"
+  },
+  {
+   "id": "dumbbell-one-arm-triceps-extension",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "front-delts"
+   ],
+   "why": "Glutes and quads are not worked"
+  },
+  {
+   "id": "hammer-grip-incline-db-bench-press",
+   "primary": [
+    "upper-chest"
+   ],
+   "secondary": [
+    "front-delts",
+    "triceps"
+   ],
+   "why": "Glutes and quads are not worked"
+  },
+  {
+   "id": "incline-dumbbell-bench-with-palms-facing-in",
+   "primary": [
+    "upper-chest"
+   ],
+   "secondary": [
+    "front-delts",
+    "triceps"
+   ],
+   "why": "Glutes and quads are not worked"
+  },
+  {
+   "id": "kettlebell-arnold-press",
+   "primary": [
+    "front-delts"
+   ],
+   "secondary": [
+    "side-delts",
+    "triceps"
+   ],
+   "why": "Glutes and quads are not primary"
+  },
+  {
+   "id": "kettlebell-seated-press",
+   "primary": [
+    "front-delts"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "why": "Seated, so glutes and quads are not worked"
+  },
+  {
+   "id": "calf-machine-shoulder-shrug",
+   "primary": [
+    "traps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "why": "A shrug done on the calf-machine frame: traps are the prime mover; calves are not worked"
+  },
+  {
+   "id": "elevated-cable-rows",
+   "primary": [
+    "lats",
+    "mid-back"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts"
+   ],
+   "why": "Calves are not worked"
+  },
+  {
+   "id": "foot-smr",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "why": "Forearms listed by mistake"
+  },
+  {
+   "id": "iliotibial-tract-smr",
+   "primary": [
+    "abductors"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "why": "Forearms listed as primary by mistake"
+  },
+  {
+   "id": "kettlebell-pirate-ships",
+   "primary": [
+    "front-delts",
+    "side-delts"
+   ],
+   "secondary": [
+    "abs"
+   ],
+   "why": "Needs shoulders and core"
+  },
+  {
+   "id": "close-grip-front-lat-pulldown",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "mid-back"
+   ],
+   "why": "Chest, delts, triceps and lower back are not primary"
+  },
+  {
+   "id": "full-range-of-motion-lat-pulldown",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "mid-back"
+   ],
+   "why": "Side delts and lower back are not primary"
+  },
+  {
+   "id": "front-plate-raise",
+   "primary": [
+    "front-delts"
+   ],
+   "secondary": [
+    "side-delts"
+   ],
+   "why": "Glutes and hamstrings are not worked"
+  },
+  {
+   "id": "front-cable-raise",
+   "primary": [
+    "front-delts"
+   ],
+   "secondary": [
+    "side-delts"
+   ],
+   "why": "Front raise targets front delts"
+  },
+  {
+   "id": "front-dumbbell-raise",
+   "primary": [
+    "front-delts"
+   ],
+   "secondary": [
+    "side-delts"
+   ],
+   "why": "Front raise targets front delts"
+  },
+  {
+   "id": "front-incline-dumbbell-raise",
+   "primary": [
+    "front-delts"
+   ],
+   "secondary": [
+    "upper-chest"
+   ],
+   "why": "Front raise targets front delts"
+  },
+  {
+   "id": "bench-dips",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "chest",
+    "front-delts"
+   ],
+   "why": "Triceps are the main mover"
+  },
+  {
+   "id": "body-up",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "abs",
+    "front-delts"
+   ],
+   "why": "Press-up from forearms to hands"
+  },
+  {
+   "id": "dumbbell-lying-pronation",
+   "primary": [
+    "forearms"
+   ],
+   "secondary": [],
+   "why": "Forearm rotation only"
+  },
+  {
+   "id": "dumbbell-lying-supination",
+   "primary": [
+    "forearms"
+   ],
+   "secondary": [],
+   "why": "Forearm rotation only"
+  },
+  {
+   "id": "external-rotation",
+   "primary": [
+    "rear-delts"
+   ],
+   "secondary": [],
+   "why": "Cuff rotation: posterior delt/infraspinatus only; mid-back not a synergist"
+  },
+  {
+   "id": "external-rotation-with-band",
+   "primary": [
+    "rear-delts"
+   ],
+   "secondary": [],
+   "why": "Same as external-rotation"
+  },
+  {
+   "id": "external-rotation-with-cable",
+   "primary": [
+    "rear-delts"
+   ],
+   "secondary": [],
+   "why": "Same as external-rotation"
+  },
+  {
+   "id": "internal-rotation-with-band",
+   "primary": [
+    "front-delts"
+   ],
+   "secondary": [
+    "chest"
+   ],
+   "why": "Obliques are not worked"
+  },
+  {
+   "id": "cable-internal-rotation",
+   "primary": [
+    "front-delts"
+   ],
+   "secondary": [
+    "chest"
+   ],
+   "why": "Rotator cuff move, not front delt press"
+  },
+  {
+   "id": "clock-push-up",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front-delts"
+   ],
+   "why": "Glutes and quads not primary"
+  },
+  {
+   "id": "incline-push-up-depth-jump",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front-delts",
+    "triceps"
+   ],
+   "why": "Glutes and quads are not primary"
+  },
+  {
+   "id": "hyperextensions-back-extensions",
+   "primary": [
+    "lower-back",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "why": "Back extension"
+  },
+  {
+   "id": "donkey-calf-raises",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "lower-back"
+   ],
+   "why": "Calves are primary"
+  },
+  {
+   "id": "dumbbell-incline-row",
+   "primary": [
+    "mid-back",
+    "lats"
+   ],
+   "secondary": [
+    "rear-delts",
+    "biceps"
+   ],
+   "why": "Chest-supported row; upper chest and side delts are not primary"
+  },
+  {
+   "id": "incline-bench-pull",
+   "primary": [
+    "mid-back",
+    "lats"
+   ],
+   "secondary": [
+    "rear-delts",
+    "biceps"
+   ],
+   "why": "Row; upper chest not primary"
+  },
+  {
+   "id": "kneeling-high-pulley-row",
+   "primary": [
+    "lats",
+    "mid-back"
+   ],
+   "secondary": [
+    "biceps"
+   ],
+   "why": "Row; upper chest not primary"
+  },
+  {
+   "id": "lying-dumbbell-tricep-extension",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [],
+   "why": "Side delts are not primary"
+  },
+  {
+   "id": "bent-over-low-pulley-side-lateral",
+   "primary": [
+    "rear-delts"
+   ],
+   "secondary": [
+    "mid-back"
+   ],
+   "why": "Rear delt raise; side delts not primary"
+  },
+  {
+   "id": "dumbbell-lying-rear-lateral-raise",
+   "primary": [
+    "rear-delts"
+   ],
+   "secondary": [
+    "mid-back"
+   ],
+   "why": "Side delts not primary"
+  },
+  {
+   "id": "dumbbell-lying-one-arm-rear-lateral-raise",
+   "primary": [
+    "rear-delts"
+   ],
+   "secondary": [
+    "mid-back"
+   ],
+   "why": "Side delts not primary"
+  },
+  {
+   "id": "machine-crunch",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ],
+   "why": "Primary lists triceps; a crunch machine works the abs, not the triceps."
+  },
+  {
+   "id": "lying-triceps-press",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "why": "Biceps is not a prime mover in a skull-crusher-style press."
+  },
+  {
+   "id": "lying-t-bar-row",
+   "primary": [
+    "mid-back",
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts",
+    "forearms"
+   ],
+   "why": "A chest-supported row works the back, not the upper chest."
+  },
+  {
+   "id": "machine-bench-press",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front-delts"
+   ],
+   "why": "Side delts are not the main assisting muscle in a press; front delts are."
+  },
+  {
+   "id": "machine-dips",
+   "primary": [
+    "triceps",
+    "chest"
+   ],
+   "secondary": [
+    "front-delts"
+   ],
+   "why": "Side delts are not a main mover in a dip."
+  },
+  {
+   "id": "machine-preacher-curls",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "why": "Triceps does not work in a curl."
+  },
+  {
+   "id": "medicine-ball-full-twist",
+   "primary": [
+    "obliques",
+    "abs"
+   ],
+   "secondary": [
+    "front-delts"
+   ],
+   "why": "Side delts are not the target of a torso twist."
+  },
+  {
+   "id": "middle-back-stretch",
+   "primary": [
+    "mid-back"
+   ],
+   "secondary": [
+    "traps"
+   ],
+   "why": "Obliques are not stretched here; the upper back is."
+  },
+  {
+   "id": "mixed-grip-chin",
+   "primary": [
+    "lats",
+    "biceps"
+   ],
+   "secondary": [
+    "mid-back",
+    "forearms"
+   ],
+   "why": "Triceps is not a primary mover in a chin-up."
+  },
+  {
+   "id": "natural-glute-ham-raise",
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "calves",
+    "lower-back"
+   ],
+   "why": "Lats are not a main mover here."
+  },
+  {
+   "id": "one-arm-chin-up",
+   "primary": [
+    "lats",
+    "biceps"
+   ],
+   "secondary": [
+    "mid-back",
+    "forearms",
+    "lower-back"
+   ],
+   "why": "Upper chest is not worked in a chin-up."
+  },
+  {
+   "id": "one-arm-dumbbell-bench-press",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front-delts"
+   ],
+   "why": "Forearms, glutes and quads are not primary movers in a bench press."
+  },
+  {
+   "id": "one-arm-dumbbell-preacher-curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "why": "Upper chest is not a mover in a curl."
+  },
+  {
+   "id": "one-arm-dumbbell-row",
+   "primary": [
+    "lats",
+    "mid-back"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts",
+    "forearms"
+   ],
+   "why": "Side delts and lower back are not the main movers in a row."
+  },
+  {
+   "id": "one-arm-flat-bench-dumbbell-flye",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front-delts"
+   ],
+   "why": "Glutes and quads are not primary movers in a fly."
+  },
+  {
+   "id": "one-legged-cable-kickback",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "why": "Triceps and abs are not primary movers in a glute kickback."
+  },
+  {
+   "id": "otis-up",
+   "primary": [
+    "abs",
+    "hip-flexors"
+   ],
+   "secondary": [
+    "lats",
+    "forearms"
+   ],
+   "why": "Side delts are not the target of this hanging knee raise."
+  },
+  {
+   "id": "pallof-press",
+   "primary": [
+    "abs",
+    "obliques"
+   ],
+   "secondary": [
+    "front-delts"
+   ],
+   "why": "Side delts are not the primary mover in an anti-rotation press."
+  },
+  {
+   "id": "palms-down-dumbbell-wrist-curl-over-a-bench",
+   "primary": [
+    "forearms"
+   ],
+   "secondary": [],
+   "why": "Biceps is not a primary mover in a wrist curl."
+  },
+  {
+   "id": "palms-down-wrist-curl-over-a-bench",
+   "primary": [
+    "forearms"
+   ],
+   "secondary": [],
+   "why": "Biceps is not a primary mover in a wrist curl."
+  },
+  {
+   "id": "palms-up-barbell-wrist-curl-over-a-bench",
+   "primary": [
+    "forearms"
+   ],
+   "secondary": [],
+   "why": "Biceps is not a primary mover in a wrist curl."
+  },
+  {
+   "id": "palms-up-dumbbell-wrist-curl-over-a-bench",
+   "primary": [
+    "forearms"
+   ],
+   "secondary": [],
+   "why": "Biceps is not a primary mover in a wrist curl."
+  },
+  {
+   "id": "peroneals-smr",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "why": "Peroneals sit in the lower leg, not the forearms."
+  },
+  {
+   "id": "press-sit-up",
+   "primary": [
+    "abs",
+    "hip-flexors"
+   ],
+   "secondary": [
+    "front-delts",
+    "triceps"
+   ],
+   "why": "Biceps is not a mover here."
+  },
+  {
+   "id": "rickshaw-carry",
+   "primary": [
+    "forearms",
+    "traps"
+   ],
+   "secondary": [
+    "glutes",
+    "abs"
+   ],
+   "why": "A loaded carry works grip and traps plus the trunk."
+  },
+  {
+   "id": "reverse-flyes",
+   "primary": [
+    "rear-delts"
+   ],
+   "secondary": [
+    "mid-back"
+   ],
+   "why": "Upper chest and side delts are not the target of a rear-delt fly."
+  },
+  {
+   "id": "reverse-flyes-with-external-rotation",
+   "primary": [
+    "rear-delts"
+   ],
+   "secondary": [
+    "mid-back"
+   ],
+   "why": "Obliques and forearms are not primary movers."
+  },
+  {
+   "id": "reverse-grip-bent-over-rows",
+   "primary": [
+    "lats",
+    "mid-back"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts"
+   ],
+   "why": "Side delts are not a primary mover in a row."
+  },
+  {
+   "id": "reverse-machine-flyes",
+   "primary": [
+    "rear-delts"
+   ],
+   "secondary": [
+    "mid-back"
+   ],
+   "why": "Side delts are not the target of a reverse fly."
+  },
+  {
+   "id": "reverse-plate-curls",
+   "primary": [
+    "biceps",
+    "forearms"
+   ],
+   "secondary": [],
+   "why": "Adductors are not worked by a curl."
+  },
+  {
+   "id": "rocky-pull-ups-pulldowns",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "mid-back"
+   ],
+   "why": "Upper chest and side delts are not primary movers."
+  },
+  {
+   "id": "rowing-stationary",
+   "primary": [
+    "quads",
+    "lats"
+   ],
+   "secondary": [
+    "glutes",
+    "hamstrings",
+    "biceps",
+    "abs"
+   ],
+   "why": "Rowing is leg-driven then back; hip flexors are not primary."
+  },
+  {
+   "id": "running-treadmill",
+   "primary": [
+    "quads",
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "why": "Running works the whole leg, not only the quads."
+  },
+  {
+   "id": "seated-biceps",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "front-delts"
+   ],
+   "why": "This is a stretch; side delts are not the target."
+  },
+  {
+   "id": "seated-cable-rows",
+   "primary": [
+    "lats",
+    "mid-back"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts"
+   ],
+   "why": "Side delts are not a primary mover in a row."
+  },
+  {
+   "id": "seated-dumbbell-press",
+   "primary": [
+    "front-delts"
+   ],
+   "secondary": [
+    "triceps",
+    "side-delts"
+   ],
+   "why": "Glutes and quads are not movers in a seated press."
+  },
+  {
+   "id": "seated-one-arm-cable-pulley-rows",
+   "primary": [
+    "lats",
+    "mid-back"
+   ],
+   "secondary": [
+    "biceps",
+    "forearms"
+   ],
+   "why": "Forearms are secondary in a row."
+  },
+  {
+   "id": "seated-overhead-stretch",
+   "primary": [
+    "lats",
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ],
+   "why": "Upper chest and hip flexors are not the stretch target."
+  },
+  {
+   "id": "shotgun-row",
+   "primary": [
+    "lats",
+    "mid-back"
+   ],
+   "secondary": [
+    "biceps",
+    "forearms"
+   ],
+   "why": "Forearms are secondary in a row."
+  },
+  {
+   "id": "side-to-side-chins",
+   "primary": [
+    "lats",
+    "biceps"
+   ],
+   "secondary": [
+    "mid-back",
+    "forearms"
+   ],
+   "why": "Upper chest, side delts and lower back are not primary movers."
+  },
+  {
+   "id": "side-wrist-pull",
+   "primary": [
+    "forearms"
+   ],
+   "secondary": [],
+   "why": "Side delts are not the stretch target."
+  },
+  {
+   "id": "sled-reverse-flye",
+   "primary": [
+    "rear-delts",
+    "mid-back"
+   ],
+   "secondary": [
+    "traps"
+   ],
+   "why": "Chest and obliques are not the target of a reverse fly."
+  },
+  {
+   "id": "smith-machine-bent-over-row",
+   "primary": [
+    "lats",
+    "mid-back"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts"
+   ],
+   "why": "Side delts are not a primary mover in a row."
+  },
+  {
+   "id": "smith-machine-one-arm-upright-row",
+   "primary": [
+    "side-delts",
+    "traps"
+   ],
+   "secondary": [
+    "biceps"
+   ],
+   "why": "Mid-back is not a primary mover in an upright row."
+  },
+  {
+   "id": "smith-machine-upright-row",
+   "primary": [
+    "side-delts",
+    "traps"
+   ],
+   "secondary": [
+    "biceps",
+    "forearms"
+   ],
+   "why": "Mid-back is not a primary mover in an upright row."
+  },
+  {
+   "id": "snatch-from-blocks",
+   "primary": [
+    "glutes",
+    "quads",
+    "hamstrings"
+   ],
+   "secondary": [
+    "traps",
+    "side-delts"
+   ],
+   "why": "Posterior chain drives a snatch."
+  },
+  {
+   "id": "standing-bradford-press",
+   "primary": [
+    "front-delts",
+    "side-delts"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "why": "Front delts also drive the press."
+  },
+  {
+   "id": "standing-cable-lift",
+   "primary": [
+    "obliques",
+    "abs"
+   ],
+   "secondary": [
+    "glutes",
+    "side-delts"
+   ],
+   "why": "Core is the primary target, not the quads."
+  },
+  {
+   "id": "standing-dumbbell-upright-row",
+   "primary": [
+    "side-delts",
+    "traps"
+   ],
+   "secondary": [
+    "biceps"
+   ],
+   "why": "Mid-back is not a primary mover in an upright row."
+  },
+  {
+   "id": "standing-front-barbell-raise-over-head",
+   "primary": [
+    "front-delts"
+   ],
+   "secondary": [
+    "side-delts"
+   ],
+   "why": "A front raise targets the front delts, not the side delts."
+  },
+  {
+   "id": "standing-low-pulley-deltoid-raise",
+   "primary": [
+    "side-delts"
+   ],
+   "secondary": [],
+   "why": "Mid-back is not a primary mover in a lateral raise."
+  },
+  {
+   "id": "standing-palm-in-one-arm-dumbbell-press",
+   "primary": [
+    "front-delts"
+   ],
+   "secondary": [
+    "triceps",
+    "side-delts"
+   ],
+   "why": "Upper chest is not the main mover in a shoulder press."
+  },
+  {
+   "id": "standing-palms-in-dumbbell-press",
+   "primary": [
+    "front-delts",
+    "side-delts"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "why": "Triceps assist a press."
+  },
+  {
+   "id": "standing-rope-crunch",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [],
+   "why": "Upper chest is not a mover in a crunch."
+  },
+  {
+   "id": "standing-toe-touches",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "lower-back"
+   ],
+   "why": "Lower back and glutes are stretched too."
+  },
+  {
+   "id": "straight-arm-dumbbell-pullover",
+   "primary": [
+    "lats",
+    "chest"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "why": "Side delts are not the target of a pullover."
+  },
+  {
+   "id": "straight-raises-on-incline-bench",
+   "primary": [
+    "front-delts"
+   ],
+   "secondary": [
+    "side-delts"
+   ],
+   "why": "Upper chest is not the target."
+  },
+  {
+   "id": "suspended-fallout",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "front-delts",
+    "lats"
+   ],
+   "why": "Upper chest is not the target of a fallout."
+  },
+  {
+   "id": "t-bar-row-with-handle",
+   "primary": [
+    "lats",
+    "mid-back"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts"
+   ],
+   "why": "Front delts, glutes and quads are not primary movers."
+  },
+  {
+   "id": "tate-press",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "chest",
+    "front-delts"
+   ],
+   "why": "Glutes and quads are not movers in a Tate press."
+  },
+  {
+   "id": "tuck-crunch",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "hip-flexors"
+   ],
+   "why": "Lower back is not a mover in a crunch."
+  },
+  {
+   "id": "underhand-cable-pulldowns",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts"
+   ],
+   "why": "Upper chest and lower back are not primary movers."
+  },
+  {
+   "id": "v-bar-pulldown",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts"
+   ],
+   "why": "Side delts are not a primary mover in a pulldown."
+  },
+  {
+   "id": "v-bar-pullup",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts"
+   ],
+   "why": "Side delts are not a primary mover in a pull-up."
+  },
+  {
+   "id": "weighted-crunches",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "hip-flexors"
+   ],
+   "why": "Lower back is not a mover in a crunch."
+  },
+  {
+   "id": "weighted-pull-ups",
+   "primary": [
+    "lats",
+    "biceps"
+   ],
+   "secondary": [
+    "mid-back",
+    "forearms"
+   ],
+   "why": "Chest and lower back are not primary movers."
+  },
+  {
+   "id": "wide-grip-lat-pulldown",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts",
+    "forearms"
+   ],
+   "why": "Upper chest, triceps and lower back are not primary movers."
+  },
+  {
+   "id": "wide-grip-pulldown-behind-the-neck",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts"
+   ],
+   "why": "Triceps and side delts are not primary movers."
+  },
+  {
+   "id": "wide-grip-rear-pull-up",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts"
+   ],
+   "why": "Side delts are not a primary mover."
+  },
+  {
+   "id": "wind-sprints",
+   "primary": [
+    "quads",
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "why": "Sprinting is a leg exercise; lats and abs are not primary."
+  },
+  {
+   "id": "windmills",
+   "primary": [
+    "obliques"
+   ],
+   "secondary": [
+    "hamstrings",
+    "abductors"
+   ],
+   "why": "Obliques are the main rotating muscle."
+  },
+  {
+   "id": "wrist-roller",
+   "primary": [
+    "forearms"
+   ],
+   "secondary": [
+    "front-delts"
+   ],
+   "why": "Side delts are secondary at most."
+  },
+  {
+   "id": "skating",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "abductors",
+    "calves"
+   ],
+   "why": "Forearms are not a primary mover in skating."
+  }
+ ]
+}

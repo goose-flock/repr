@@ -2,8 +2,8 @@
 // Additional permission: see ADDITIONAL-PERMISSION.md
 
 import { describe, expect, it } from 'vitest'
-import v9 from '../../../assets/catalog/exercises.v9.json'
-import { clean } from '../../../scripts/catalog/clean.ts'
+import { readFileSync } from 'node:fs'
+import { rewrite } from '../../../scripts/catalog/clean.ts'
 import { bundledCatalog, BUNDLED_CATALOG_VERSION } from '../catalog/bundled'
 import { seedBundledCatalog } from '../catalog/firstLaunch'
 import { LADDERS } from '../catalog/ladders'
@@ -12,30 +12,46 @@ import { mapMeasurement, seedExercises } from '../catalog/seed'
 import { openMemoryDb } from '../testDb'
 import { createRepos } from '../repo'
 
-const v10 = parseCatalog(bundledCatalog())
-const active = v10.exercises.filter((e) => e.status === 'active')
-const byId = new Map(v10.exercises.map((e) => [e.id, e]))
+const v11 = parseCatalog(bundledCatalog())
+const active = v11.exercises.filter((e) => e.status === 'active')
+const byId = new Map(v11.exercises.map((e) => [e.id, e]))
 const ex = (id: string) => byId.get(id)!
 
-describe('v10 catalog is the deterministic output of clean.ts', () => {
+describe('v11 catalog: our own texts, no copied instructions', () => {
   it('ships as the bundled snapshot', () => {
-    expect(BUNDLED_CATALOG_VERSION).toBe(10)
-    expect(v10.version).toBe(10)
+    expect(BUNDLED_CATALOG_VERSION).toBe(11)
+    expect(v11.version).toBe(11)
   })
-  it('matches clean(v9) exactly and cleaning is reproducible', () => {
-    const { searchIndex: _drop, ...rest } = v9 as Record<string, unknown>
-    const a = clean(structuredClone(rest)).payload
-    const b = clean(structuredClone(rest)).payload
-    expect(JSON.stringify(a)).toBe(JSON.stringify(b))
-    expect(JSON.parse(JSON.stringify(a))).toEqual(bundledCatalog())
+  it('has no instructions field anywhere and no copied text', () => {
+    expect(JSON.stringify(bundledCatalog())).not.toContain('"instructions"')
   })
-  it('drops no id; only deprecates', () => {
-    for (const old of v9.exercises) expect(byId.has(old.id), old.id).toBe(true)
-    const dep = v10.exercises.filter((e) => e.status === 'deprecated')
-    expect(dep.length).toBeGreaterThan(0)
+  it('gives 873 active entries 3 to 5 steps and 3 cues, the rest nothing', () => {
+    const withText = active.filter((e) => e.steps)
+    expect(withText.length).toBe(873)
+    for (const e of withText) {
+      expect(e.steps!.length, e.id).toBeGreaterThanOrEqual(3)
+      expect(e.steps!.length, e.id).toBeLessThanOrEqual(5)
+      expect(e.cues?.length, e.id).toBe(3)
+    }
+    expect(active.length - withText.length).toBe(47)
+    for (const e of active.filter((x) => !x.steps)) expect(e.cues, e.id).toBeUndefined()
+  })
+  it('is reproducible from v10 by clean.ts', () => {
+    const texts = JSON.parse(readFileSync('scripts/catalog/data/exercise-texts.json', 'utf8')).exercises
+    const fixes = JSON.parse(readFileSync('scripts/catalog/data/muscle-fixes.json', 'utf8')).fixes
+    // rebuild a v10-shaped input from v11 (with a stand-in text), the output must equal v11 again
+    const v10ish = { version: 10, exercises: v11.exercises.map((e) => ({ ...e, steps: undefined, cues: undefined, instructions: 'x' })) }
+    const out = rewrite(JSON.parse(JSON.stringify(v10ish)), texts, []).payload
+    expect(out.version).toBe(11)
+    expect(out.exercises.map((e: any) => e.steps)).toEqual(v11.exercises.map((e) => e.steps))
+    expect(fixes).toHaveLength(132)
+    for (const f of fixes) expect(ex(f.id).muscleTargets, f.id).toEqual(f.primary)
+  })
+  it('keeps every id and the entry shape clean', () => {
+    expect(v11.exercises).toHaveLength(923)
+    const dep = v11.exercises.filter((e) => e.status === 'deprecated')
+    expect(dep.length).toBe(3)
     for (const d of dep) expect(byId.has(d.metadata.mergedInto!), d.id).toBe(true)
-  })
-  it('keeps the entry shape clean', () => {
     for (const e of active) {
       expect(e.muscleTargets.length, e.id).toBeGreaterThan(0)
       expect(e.secondaryMuscleTargets.filter((m) => e.muscleTargets.includes(m)), e.id).toEqual([])
@@ -44,10 +60,6 @@ describe('v10 catalog is the deterministic output of clean.ts', () => {
       expect(e.metadata.movementPattern, e.id).toBeTruthy()
       expect(e.aliases.map((a) => a.toLowerCase()), e.id).not.toContain(e.name.toLowerCase())
     }
-  })
-  it('flags every added entry as source "builtin" and nothing else', () => {
-    const v9ids = new Set(v9.exercises.map((e) => e.id))
-    for (const e of v10.exercises) expect(e.source, e.id).toBe(v9ids.has(e.id) ? 'built-in' : 'builtin')
   })
 })
 
@@ -67,7 +79,7 @@ describe('every ladder step exists in the catalog', () => {
 })
 
 describe('the hybrid athlete movements are tracked the right way', () => {
-  const cat = new Catalog(v10)
+  const cat = new Catalog(v11)
   it('jump rope', () => {
     expect(ex('rope-jumping').measurementType).toBe('duration_only')
     expect(ex('step:double-under').measurementType).toBe('bodyweight_reps')
@@ -117,56 +129,55 @@ describe('bodyweight movements are logged as bodyweight', () => {
   })
 })
 
-describe('upgrade from v9', () => {
-  it('drops stale ladder membership and remaps references to retired duplicates', async () => {
+describe('upgrade from v10', () => {
+  /** A v10-shaped catalog: the v11 one with the old copied text back in and a lower version. */
+  const oldCatalog = () => parseCatalog({
+    ...(bundledCatalog() as object), version: 10,
+    exercises: v11.exercises.map((e) => ({ ...e, steps: undefined, cues: undefined, status: 'active' })),
+  })
+  /** What a v10 install holds: the old text sits in the instructions column. */
+  const withOldText = async (repos: ReturnType<typeof createRepos>) => {
+    for (const e of await repos.exercises.list({ source: 'built-in' })) await repos.exercises.save({ id: e.id, name: e.name, instructions: 'OLD COPIED TEXT' })
+  }
+
+  it('clears the old text on an install that has v10, and stores steps and cues', async () => {
     const repos = createRepos(await openMemoryDb())
-    await seedExercises(repos.exercises, new Catalog(parseCatalog(v9)))
-    await repos.exercises.createLadder('Old', ['kettlebell-pistol-squat', 'pullups'], 'squat-to-pistol')
-    const dup = 'front-cone-hops-or-hurdle-hops'
-    const into = ex(dup).metadata.mergedInto!
+    await seedExercises(repos.exercises, new Catalog(oldCatalog()))
+    await withOldText(repos)
+    expect(await repos.exercises.catalogVersion()).toBe(10)
+    expect((await repos.exercises.get('pullups'))?.instructions).toBe('OLD COPIED TEXT')
+    const r = await seedBundledCatalog(repos.exercises)
+    expect(r?.seeded).toBe(true)
+    expect(r?.version).toBe(11)
+    expect(await repos.exercises.catalogVersion()).toBe(11)
+    const all = await repos.exercises.list({ source: 'built-in' })
+    expect(all.filter((e) => e.instructions === 'OLD COPIED TEXT')).toEqual([])
+    const pu = await repos.exercises.get('pullups')
+    expect(pu?.instructions).toBeUndefined()
+    expect((pu?.metadata.steps as string[]).length).toBeGreaterThanOrEqual(3)
+    expect((pu?.metadata.cues as string[]).length).toBe(3)
+    const unsure = active.find((e) => !e.steps)!
+    expect((await repos.exercises.get(unsure.id))?.metadata.steps).toBeUndefined()
+    expect(await seedBundledCatalog(repos.exercises)).toBeNull()
+  })
+  it('applies the muscle fixes on an existing install', async () => {
+    const repos = createRepos(await openMemoryDb())
+    await seedExercises(repos.exercises, new Catalog(oldCatalog()))
+    await repos.exercises.save({ id: 'glute-kickback', name: 'x', muscleTargets: ['chest'] })
     await seedBundledCatalog(repos.exercises)
-    const lad = await repos.exercises.ladderOf('step:pistol-squat')
-    const idx = lad!.steps.map((s) => s.ladderStep)
-    expect(new Set(idx).size).toBe(idx.length)
-    expect(lad!.steps.map((s) => s.id)).not.toContain('kettlebell-pistol-squat')
-    expect((await repos.exercises.get(into))).not.toBeNull()
-    expect((await repos.exercises.findByName('Pullups'))?.id).toBe('pullups')
+    expect((await repos.exercises.get('glute-kickback'))?.muscleTargets).toEqual(['glutes'])
   })
   it('keeps a plan row that used a retired id resolvable via remap', async () => {
     const db = await openMemoryDb()
     const repos = createRepos(db)
-    await seedExercises(repos.exercises, new Catalog(parseCatalog(v9)))
+    await seedExercises(repos.exercises, new Catalog(oldCatalog()))
     const dup = 'front-cone-hops-or-hurdle-hops'
     const into = ex(dup).metadata.mergedInto!
     const now = Date.now()
     await db.run(`INSERT INTO session(id, name, started_at, source, updated_at, deleted) VALUES ('s1','t',?,'app',?,0)`, [now, now])
     await db.run(`INSERT INTO session_exercise(id, session_id, position, exercise_id, exercise_name, measurement_type, updated_at, deleted) VALUES ('sx1','s1',0,?,?,'weight_and_reps',?,0)`, [dup, 'x', now])
+    await seedExercises(repos.exercises, new Catalog(oldCatalog()), { force: true })
     await seedBundledCatalog(repos.exercises)
-    const r = await db.get<{ exercise_id: string }>('SELECT exercise_id FROM session_exercise WHERE id=?', ['sx1'])
-    expect(r?.exercise_id).toBe(into)
-  })
-
-  it('installs v10 over a v9 install, retires duplicates, keeps one row per ladder step', async () => {
-    const repos = createRepos(await openMemoryDb())
-    await seedExercises(repos.exercises, new Catalog(parseCatalog(v9)))
-    expect(await repos.exercises.catalogVersion()).toBe(9)
-    const dup = 'front-cone-hops-or-hurdle-hops'
-    expect(await repos.exercises.get(dup)).not.toBeNull()
-    const pre = await repos.exercises.get('step:pike-push-up')
-    expect(pre?.source).toBe('built-in') // v9 era: created as ladder-only step
-
-    const r = await seedBundledCatalog(repos.exercises)
-    expect(r?.seeded).toBe(true)
-    expect(r?.version).toBe(10)
-    expect(await repos.exercises.catalogVersion()).toBe(10)
-    expect(await repos.exercises.get(dup)).toBeNull()
-    expect((await repos.exercises.get('step:pike-push-up'))?.muscleTargets).toContain('front-delts')
-    const hspu = await repos.exercises.ladderOf('step:pike-push-up')
-    expect(hspu?.ladderId).toBe('push-to-handstand-push')
-    expect(hspu!.steps).toHaveLength(LADDERS.find((l) => l.id === 'push-to-handstand-push')!.steps.length)
-    expect(new Set(hspu!.steps.map((s) => s.id)).size).toBe(hspu!.steps.length)
-    expect((await repos.exercises.get('pullups'))?.name).toBe('Pull-Up')
-    expect((await repos.exercises.list({ search: 'pullup' }))[0]?.id).toBe('pullups')
-    expect(await seedBundledCatalog(repos.exercises)).toBeNull()
+    expect((await db.get<{ exercise_id: string }>('SELECT exercise_id FROM session_exercise WHERE id=?', ['sx1']))?.exercise_id).toBe(into)
   })
 })

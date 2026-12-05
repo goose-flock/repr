@@ -28,7 +28,8 @@ const exerciseSchema = z.object({
     })
     .default({}),
   equipment: z.string().optional(),
-  instructions: z.string().optional(),
+  steps: z.array(z.string()).optional(),
+  cues: z.array(z.string()).optional(),
   videoUrl: z.string().optional(),
   status: z.string().default('active'),
   source: z.string().default('built-in'),

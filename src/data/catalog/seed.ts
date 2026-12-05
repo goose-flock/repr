@@ -34,10 +34,13 @@ export function toExerciseInput(c: CatalogExercise): ExerciseInput {
     muscleTargets: c.muscleTargets,
     secondaryMuscleTargets: c.secondaryMuscleTargets,
     aliases: c.aliases,
-    instructions: c.instructions,
+    // v11: the old copied text is cleared on re-seed (null overwrites what v10 installs hold); steps/cues live in metadata.
+    instructions: null,
     videoUrl: c.videoUrl,
     metadata: {
       ...c.metadata, tags: c.tags,
+      ...(c.steps?.length ? { steps: c.steps } : {}),
+      ...(c.cues?.length ? { cues: c.cues } : {}),
       ...(c.equipment ? { equipment: c.equipment } : {}),
       ...(c.source !== 'built-in' ? { catalogSource: c.source } : {}),
     },
