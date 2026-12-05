@@ -10,7 +10,7 @@ Everything under `src/data/` is plain TypeScript with no React Native imports ex
  Hevy CSV ───┼─ import/*  ─ Session ─ toRepo.ts ─┤               │
  Repr 1 JSON ┘   (parse)    (shape)   (adapter)  │  ExerciseRepo │── SQLite (schema.ts, db.ts)
                                                  │  WorkoutRepo  │       │
- assets/catalog/exercises.v10.json ─ catalog/* ─ seed.ts ─────────┘  …     │
+ assets/catalog/exercises.v11.json ─ catalog/* ─ seed.ts ─────────┘  …     │
    (bundled, or downloaded)  (load, search)   (seed + ladders)             │
                                                                            │ rows with id, updated_at, deleted
  repr-api  ◀── sync/client.ts + queue.ts ◀── sync/repoStore.ts ◀───────────┘

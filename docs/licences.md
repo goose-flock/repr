@@ -22,7 +22,7 @@ Copyright (C) 2026 Goose Data SRL, unless a row below says otherwise.
 
 | What | Source | Licence |
 |---|---|---|
-| Repr exercise catalog (`assets/catalog/`) | Based on [free-exercise-db](https://github.com/yuhonas/free-exercise-db) by yuhonas and contributors | Source: [Unlicense](https://unlicense.org). Our edits and additions: Goose Data SRL dedicates them under [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Repr exercise catalog (`assets/catalog/`) | Based on [free-exercise-db](https://github.com/yuhonas/free-exercise-db) by yuhonas and contributors | Names, equipment and muscles derive from the source (Unlicense, https://unlicense.org). The steps and cues are our own text, and our other edits and additions too: Goose Data SRL dedicates them under [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/). The old instruction text is no longer included in the catalogue or the app (removed in catalog version 11); see `assets/catalog/DATA-NOTICE.md` |
 
 ## Fonts
 

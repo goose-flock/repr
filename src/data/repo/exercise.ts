@@ -29,6 +29,7 @@ export interface Exercise {
   muscleTargets: string[]
   secondaryMuscleTargets: string[]
   aliases: string[]
+  /** Only ladder-step notes and custom text. Built-in catalog entries have none since v11 (steps and cues are in metadata). */
   instructions?: string
   videoUrl?: string
   catalogVersion?: number
@@ -38,7 +39,7 @@ export interface Exercise {
   updatedAt: number
 }
 
-export type ExerciseInput = Partial<Exercise> & { name: string }
+export type ExerciseInput = Omit<Partial<Exercise>, 'instructions'> & { name: string; instructions?: string | null }
 
 export interface ExerciseFilter {
   search?: string
@@ -104,7 +105,7 @@ export function createExerciseRepo(db: Db, opts?: RepoOptions) {
       muscle_targets: toJson(input.muscleTargets ?? prev?.muscleTargets ?? []),
       secondary_muscle_targets: toJson(input.secondaryMuscleTargets ?? prev?.secondaryMuscleTargets ?? []),
       aliases: toJson(input.aliases ?? prev?.aliases ?? []),
-      instructions: input.instructions ?? prev?.instructions ?? null,
+      instructions: input.instructions === null ? null : input.instructions ?? prev?.instructions ?? null,
       video_url: input.videoUrl ?? prev?.videoUrl ?? null,
       catalog_version: input.catalogVersion ?? prev?.catalogVersion ?? null,
       ladder_id: input.ladderId ?? prev?.ladderId ?? null,
@@ -190,6 +191,11 @@ export function createExerciseRepo(db: Db, opts?: RepoOptions) {
           await db.run(`UPDATE ${t} SET exercise_id=?, updated_at=? WHERE exercise_id=?`, [to, ctx.now(), from])
         }
       })
+    },
+
+    /** Clears `instructions` on every built-in row, soft-deleted ones too. Custom exercises are never touched. */
+    async clearBuiltInInstructions(): Promise<void> {
+      await db.run(`UPDATE exercise SET instructions=NULL, updated_at=? WHERE source='built-in' AND instructions IS NOT NULL`, [ctx.now()])
     },
 
     async remove(id: string): Promise<boolean> {

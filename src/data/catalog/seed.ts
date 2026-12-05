@@ -34,10 +34,13 @@ export function toExerciseInput(c: CatalogExercise): ExerciseInput {
     muscleTargets: c.muscleTargets,
     secondaryMuscleTargets: c.secondaryMuscleTargets,
     aliases: c.aliases,
-    instructions: c.instructions,
+    // v11: the old copied text is cleared on re-seed (null overwrites what v10 installs hold); steps/cues live in metadata.
+    instructions: null,
     videoUrl: c.videoUrl,
     metadata: {
       ...c.metadata, tags: c.tags,
+      ...(c.steps?.length ? { steps: c.steps } : {}),
+      ...(c.cues?.length ? { cues: c.cues } : {}),
       ...(c.equipment ? { equipment: c.equipment } : {}),
       ...(c.source !== 'built-in' ? { catalogSource: c.source } : {}),
     },
@@ -66,6 +69,8 @@ export async function seedExercises(exercises: ExerciseRepo, catalog: Catalog, o
     if (into && keep.has(into)) await exercises.remapReferences(c.id, into)
     await exercises.remove(c.id)
   }
+  // Rows retired in an earlier version are soft-deleted and skipped above, so clear every built-in row; ladder notes are rewritten below.
+  await exercises.clearBuiltInInstructions()
   const ladders = await seedLadders(exercises)
   return { seeded: true, version, exercises: count, ladders }
 }

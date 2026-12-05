@@ -31,7 +31,10 @@ export interface CatalogExercise {
   equipmentType: EquipmentType;
   metadata: ExerciseMetadata;
   equipment?: string;
-  instructions?: string;
+  /** v11+: our own how-to, 3 to 5 steps. Absent when we have no text for the entry (nothing is shown then). */
+  steps?: string[];
+  /** v11+: three short form cues. */
+  cues?: string[];
   videoUrl?: string;
   status: string;
   source: CatalogSource;
